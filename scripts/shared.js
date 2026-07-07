@@ -107,6 +107,9 @@ function setTopicTitle() {
         .replaceAll("-", " ");
 
     h1.textContent = title;
+    
+    // FIX: Update the document title here right after h1 gets its content
+    document.title = title;
 }
 
 
@@ -341,7 +344,7 @@ function initMobileNavigation() {
 
 document.addEventListener("DOMContentLoaded", () => {
     renderSidebar();
-    setTopicTitle();
+    setTopicTitle(); // This will now safely handle both the H1 and the Page Title together
     renderBreadcrumbs();
     renderModuleProgress();
     renderTopicProgress();
@@ -350,13 +353,3 @@ document.addEventListener("DOMContentLoaded", () => {
     // SAFE: Runs tracking immediately; works seamlessly whenever header.html async finishes loading
     initMobileNavigation(); 
 });
-
-
-
-// 1. Find the <h1> element by its ID
-const heading = document.getElementById('topicTitle');
-
-// 2. Make sure the element exists before trying to read it
-if (heading) {
-  document.title = heading.textContent;
-}
